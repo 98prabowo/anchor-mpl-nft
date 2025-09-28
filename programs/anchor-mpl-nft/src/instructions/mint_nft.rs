@@ -23,7 +23,7 @@ pub struct MintNft<'info> {
         seeds = [MINT_AUTHORITY_SEED],
         bump
     )]
-    /// CHECK: PDA used for signing authority only
+    /// CHECK: PDA used for mint authority only.
     pub mint_authority: UncheckedAccount<'info>,
     #[account(
         init_if_needed,

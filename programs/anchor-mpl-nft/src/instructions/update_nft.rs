@@ -38,7 +38,7 @@ pub struct UpdateNft<'info> {
         seeds = [MINT_AUTHORITY_SEED],
         bump
     )]
-    /// CHECK: PDA used for signing authority only
+    /// CHECK: PDA used for mint authority only.
     pub mint_authority: UncheckedAccount<'info>,
     #[account(
         mut,
@@ -50,7 +50,7 @@ pub struct UpdateNft<'info> {
         bump,
         seeds::program = metadata_program.key()
     )]
-    /// CHECK: PDA for token metadata, derived with Metaplex's seed format
+    /// CHECK: PDA for token metadata, derived with Metaplex's seed format.
     pub metadata: UncheckedAccount<'info>,
     pub metadata_program: Program<'info, MetadataProgram>,
 }

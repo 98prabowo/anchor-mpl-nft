@@ -10,9 +10,9 @@ use mpl_token_metadata::{
 };
 
 use crate::{
-    constants::{CREATOR_SEED, METADATA_SEED, MINT_AUTHORITY_SEED, MINT_SEED}, 
+    constants::{CREATOR_SEED, METADATA_SEED, MINT_AUTHORITY_SEED, MINT_SEED},
     error::NftError,
-    metadata_program::MetadataProgram
+    metadata_program::MetadataProgram,
 };
 
 #[derive(Accounts)]
@@ -39,7 +39,7 @@ pub struct InitNft<'info> {
         seeds = [MINT_AUTHORITY_SEED],
         bump
     )]
-    /// CHECK: PDA used for signing authority only
+    /// CHECK: PDA used for mint authority only.
     pub mint_authority: UncheckedAccount<'info>,
     #[account(
         mut,
@@ -51,7 +51,7 @@ pub struct InitNft<'info> {
         bump,
         seeds::program = metadata_program.key()
     )]
-    /// CHECK: PDA for token metadata, derived with Metaplex's seed format
+    /// CHECK: PDA for token metadata, derived with Metaplex's seed format.
     pub metadata: UncheckedAccount<'info>,
     pub rent: Sysvar<'info, Rent>,
     pub token_program: Interface<'info, TokenInterface>,
